@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="el">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <h1>Expense Tracker</h1>
+
+  <div class="row">
+    <input type="month" id="month">
+    <button type="button" id="reset">Reset μήνα</button>
+  </div>
+  <p id="error" role="alert"></p>
+
+  <section class="row cards">
+    <div>Έσοδα<strong id="income"></strong></div>
+    <div>Έξοδα<strong id="expenses"></strong></div>
+    <div>Υπόλοιπο<strong id="balance"></strong></div>
+  </section>
+
+  <form id="form" class="row">
+    <input type="number" id="amount" placeholder="Ποσό" min="0.01" step="0.01" required>
+    <input type="date" id="date" required>
+    <select id="type">
+      <option value="Expense">Έξοδο</option>
+      <option value="Income">Έσοδο</option>
+    </select>
+    <input id="description" placeholder="Περιγραφή" maxlength="200">
+    <button id="save">Προσθήκη</button>
+    <button type="button" id="cancel" hidden>Ακύρωση</button>
+  </form>
+
+  <table>
+    <tbody id="rows"></tbody>
+  </table>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
