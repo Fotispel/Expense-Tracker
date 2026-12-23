@@ -2,7 +2,6 @@ namespace ExpenseTracker.Models;
 
 public enum TransactionType { Income, Expense }
 
-// Ο πίνακας της βάσης
 public class Transaction
 {
     public int Id { get; set; }

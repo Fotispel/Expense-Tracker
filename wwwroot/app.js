@@ -2,9 +2,8 @@ const API = '/api/transactions';
 const $ = id => document.getElementById(id);
 const euro = n => n.toLocaleString('el-GR', { style: 'currency', currency: 'EUR' });
 
-let editingId = null;   // null = νέα κίνηση
+let editingId = null;
 
-// ---------- Επικοινωνία με το API ----------
 async function request(url, method = 'GET', body) {
   const res = await fetch(url, {
     method,
@@ -15,7 +14,6 @@ async function request(url, method = 'GET', body) {
   return method === 'GET' ? res.json() : null;
 }
 
-// Εκτελεί μια αλλαγή, ανανεώνει τη λίστα και δείχνει τυχόν σφάλμα
 async function run(action) {
   $('error').textContent = '';
   try {
@@ -31,7 +29,6 @@ function monthQuery() {
   return `year=${year}&month=${month}`;
 }
 
-// ---------- Εμφάνιση ----------
 async function load() {
   if (!$('month').value) return;
   const data = await request(`${API}?${monthQuery()}`);
@@ -63,7 +60,6 @@ function createButton(text, onClick) {
   return button;
 }
 
-// ---------- Φόρμα ----------
 function edit(t) {
   editingId = t.id;
   $('amount').value = t.amount;
@@ -81,7 +77,6 @@ function clearForm() {
   $('cancel').hidden = true;
 }
 
-// ---------- Ενέργειες ----------
 $('form').onsubmit = e => {
   e.preventDefault();
   run(async () => {
@@ -108,7 +103,6 @@ $('reset').onclick = () => {
 $('cancel').onclick = clearForm;
 $('month').onchange = () => run();
 
-// ---------- Εκκίνηση ----------
 const today = new Date().toLocaleDateString('en-CA');   // YYYY-MM-DD
 $('date').value = today;
 $('month').value = today.slice(0, 7);
