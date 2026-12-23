@@ -93,7 +93,7 @@ $('form').onsubmit = e => {
 };
 
 $('reset').onclick = () => {
-  if (!confirm('Να διαγραφούν ΟΛΕΣ οι κινήσεις του μήνα;')) return;
+  if (!confirm('Να διαγραφούν οι κινήσεις του μήνα;')) return;
   run(async () => {
     await request(`${API}/month?${monthQuery()}`, 'DELETE');
     clearForm();
@@ -103,7 +103,7 @@ $('reset').onclick = () => {
 $('cancel').onclick = clearForm;
 $('month').onchange = () => run();
 
-const today = new Date().toLocaleDateString('en-CA');   // YYYY-MM-DD
+const today = new Date().toLocaleDateString('en-CA');
 $('date').value = today;
 $('month').value = today.slice(0, 7);
 run();
